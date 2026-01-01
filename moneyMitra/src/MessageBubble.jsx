@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import ReactMarkdown from 'react-markdown';
 
 const MessageBubble = ({ text, sender, timestamp }) => {
   const [isVisible, setIsVisible] = useState(false);
@@ -18,6 +19,24 @@ const MessageBubble = ({ text, sender, timestamp }) => {
   };
 
   const isUser = sender === 'user';
+
+  // Custom markdown styling components
+  const markdownComponents = {
+    h1: ({node, ...props}) => <h1 className="text-xl font-bold mt-3 mb-2" {...props} />,
+    h2: ({node, ...props}) => <h2 className="text-lg font-bold mt-2 mb-2" {...props} />,
+    h3: ({node, ...props}) => <h3 className="text-base font-bold mt-2 mb-2" {...props} />,
+    strong: ({node, ...props}) => <strong className="font-bold text-gray-900" {...props} />,
+    em: ({node, ...props}) => <em className="italic text-gray-700" {...props} />,
+    ul: ({node, ...props}) => <ul className="list-disc list-inside my-2 space-y-1" {...props} />,
+    ol: ({node, ...props}) => <ol className="list-decimal list-inside my-2 space-y-1" {...props} />,
+    li: ({node, ...props}) => <li className="ml-2" {...props} />,
+    p: ({node, ...props}) => <p className="my-2" {...props} />,
+    code: ({node, inline, ...props}) => 
+      inline ? 
+        <code className="bg-gray-100 px-2 py-1 rounded text-sm font-mono" {...props} /> :
+        <code className="bg-gray-100 p-2 rounded block text-sm font-mono my-2" {...props} />,
+    blockquote: ({node, ...props}) => <blockquote className="border-l-4 border-teal-400 pl-3 italic my-2" {...props} />,
+  };
 
   return (
     <div className={`flex ${isUser ? 'justify-end' : 'justify-start'} mb-4`}>
@@ -59,7 +78,15 @@ const MessageBubble = ({ text, sender, timestamp }) => {
                     'bg-white text-gray-800 border border-gray-200 rounded-2xl rounded-tl-md'
               }`}
             >
-              <p className="break-words">{text}</p>
+              {isUser ? (
+                <p className="break-words">{text}</p>
+              ) : (
+                <div className="prose prose-sm max-w-none">
+                  <ReactMarkdown components={markdownComponents}>
+                    {text}
+                  </ReactMarkdown>
+                </div>
+              )}
               
               {/* Timestamp */}
               <div className={`text-xs mt-2 ${

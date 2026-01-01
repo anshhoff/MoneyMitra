@@ -1,37 +1,12 @@
 import React, { useState, useRef, useEffect } from 'react';
 import MessageBubble from './MessageBubble';
+import { fetchGeminiResponse } from './geminiService';
 
 const ChatInterface = ({ userDetails }) => {
   const [messages, setMessages] = useState([]);
   const [inputValue, setInputValue] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const messagesEndRef = useRef(null);
-
-  // Mock Backend Integration - Simulate Gemini API
-  const fetchGeminiResponse = async (userMessage, userContext) => {
-    return new Promise((resolve) => {
-      // Simulate 2-second network delay
-      setTimeout(() => {
-        const { occupation, ageGroup, primaryGoal } = userContext;
-        
-        // Generate contextual response based on user profile
-        let contextualAdvice = '';
-        
-        if (primaryGoal === 'save') {
-          contextualAdvice = `As a ${occupation} in the ${ageGroup} age group, you should focus on building a solid savings foundation. Start with an emergency fund covering 3-6 months of expenses, then explore high-yield savings accounts or low-risk investment options.`;
-        } else if (primaryGoal === 'debt') {
-          contextualAdvice = `As a ${occupation}, debt management should be your priority. Consider the debt avalanche method (paying high-interest debt first) or debt snowball method (starting with smallest balances). Your ${ageGroup} age group typically benefits from aggressive debt payoff strategies.`;
-        } else if (primaryGoal === 'learn') {
-          contextualAdvice = `As a ${occupation} looking to learn financial basics, start with budgeting fundamentals. The 50/30/20 rule works well for your ${ageGroup} age group: 50% needs, 30% wants, 20% savings and debt repayment.`;
-        }
-        
-        // Add message-specific context if available
-        const response = `${contextualAdvice} Regarding your question about "${userMessage}" - this is a personalized response based on your profile. (This is a placeholder for Gemini API integration)`;
-        
-        resolve(response);
-      }, 2000); // 2-second delay to simulate network request
-    });
-  };
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -118,7 +93,7 @@ const ChatInterface = ({ userDetails }) => {
     setIsTyping(true);
     
     try {
-      // Use mock backend integration
+      // Call Gemini API with real integration
       const botResponseText = await fetchGeminiResponse(message, userDetails);
       
       const botResponse = {
@@ -130,10 +105,13 @@ const ChatInterface = ({ userDetails }) => {
       
       setMessages(prev => [...prev, botResponse]);
     } catch (error) {
-      // Fallback response in case of error
+      console.error('Error:', error);
+      // Display the actual error message from the API
+      const errorMessage = error.message || "I apologize, but I'm having trouble processing your request right now. Please try again.";
+      
       const errorResponse = {
         id: Date.now() + 1,
-        text: "I apologize, but I'm having trouble processing your request right now. Please try again later.",
+        text: errorMessage,
         sender: 'bot',
         timestamp: new Date()
       };

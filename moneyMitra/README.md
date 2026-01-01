@@ -1,16 +1,73 @@
-# React + Vite
+# MoneyMitra - Your Personal Financial Advisor
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+MoneyMitra is a personalized financial advisor chatbot that provides curated financial advice based on your profile and financial goals. Powered by Google's Gemini AI, it offers tailored guidance for different user types including students, working professionals, homemakers, informal workers, and retirees.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Personalized Advice**: Get financial guidance tailored to your occupation, age group, and financial goals
+- **Multiple User Profiles**: Support for students, early-career professionals, informal workers, homemakers, and retirees
+- **AI-Powered**: Integrated with Google's Gemini API for intelligent and context-aware responses
+- **User-Friendly Interface**: Clean, intuitive chat interface built with React and Tailwind CSS
+- **Smart Suggestions**: Contextual question suggestions based on your profile
 
-## React Compiler
+## Setup Instructions
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Prerequisites
+- Node.js (v14 or higher)
+- npm or yarn
+- Google Gemini API Key
 
-## Expanding the ESLint configuration
+### Installation
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd moneyMitra
+```
+
+2. Install dependencies:
+```bash
+npm install
+```
+
+3. Set up environment variables:
+   - Copy `.env.example` to `.env.local`
+   - Add your Gemini API key:
+   ```
+   VITE_GEMINI_API_KEY=your_gemini_api_key_here
+   ```
+
+4. Run the development server:
+```bash
+npm run dev
+```
+
+5. Build for production:
+```bash
+npm run build
+```
+
+## Project Structure
+
+- `src/App.jsx` - Main application component with state management
+- `src/ChatInterface.jsx` - Chat interface and message handling
+- `src/WelcomePage.jsx` - User profile setup screen
+- `src/MessageBubble.jsx` - Message display component
+- `src/geminiService.js` - Gemini API integration service
+
+## Technology Stack
+
+- **Frontend**: React 19.2.0
+- **Build Tool**: Vite 7.2.4
+- **Styling**: Tailwind CSS 4.1.18
+- **AI Integration**: Google Generative AI SDK
+- **Package Manager**: npm
+
+## Environment Variables
+
+Create a `.env.local` file with the following:
+```
+VITE_GEMINI_API_KEY=your_api_key_here
+```
+
+**Important**: Never commit `.env.local` to version control. The file is already included in `.gitignore`.
