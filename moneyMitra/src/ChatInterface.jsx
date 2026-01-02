@@ -1,4 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from './context/AuthContext';
+import ProfileDropdown from './components/ProfileDropdown';
 import MessageBubble from './MessageBubble';
 import { fetchGeminiResponse } from './geminiService';
 
@@ -7,6 +10,9 @@ const ChatInterface = ({ userDetails }) => {
   const [inputValue, setInputValue] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const messagesEndRef = useRef(null);
+  
+  const { user } = useAuth();
+  const navigate = useNavigate();
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -142,7 +148,7 @@ const ChatInterface = ({ userDetails }) => {
     <div className="flex flex-col h-screen bg-gray-50">
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 bg-white shadow-md z-10 px-4 py-3">
-        <div className="flex items-center justify-between max-w-4xl mx-auto">
+        <div className="flex items-center justify-between max-w-4xl mx-auto w-full">
           <div className="flex items-center space-x-3">
             <div className="w-8 h-8 bg-gradient-to-br from-teal-400 to-cyan-500 rounded-lg flex items-center justify-center">
               <span className="text-white text-sm font-bold">M</span>
@@ -150,11 +156,17 @@ const ChatInterface = ({ userDetails }) => {
             <h1 className="text-xl font-bold text-gray-800">MoneyMitra</h1>
           </div>
           
-          <div className="bg-teal-50 px-3 py-1 rounded-full border border-teal-200">
-            <span className="text-sm text-teal-700 font-medium">
-              Profile: {getProfileText()}
-            </span>
+          {/* Center - User Profile Info */}
+          <div className="hidden sm:flex items-center gap-3">
+            <div className="bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+              <span className="text-sm text-blue-700 font-medium">
+                {getProfileText()}
+              </span>
+            </div>
           </div>
+
+          {/* Right - Profile Dropdown */}
+          <ProfileDropdown />
         </div>
       </header>
 
